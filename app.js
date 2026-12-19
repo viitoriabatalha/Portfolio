@@ -13,7 +13,7 @@ const grid=l=>l.length?`<div class="grid">${l.map(p=>`<a class="card" href="#/pr
 const contacts=()=>[
  S.whatsapp&&`<a class="btn" href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`,
  S.email&&`<a class="btn o" href="mailto:${esc(S.email)}">E-mail</a>`,
- S.instagram&&link('Instagram | '+S.instagram),S.linkedin&&link('LinkedIn | '+S.linkedin),...(S.extra||[]).map(link)].filter(Boolean).join('');
+ S.linkedin&&link('LinkedIn | '+S.linkedin)].filter(Boolean).join('');
 let tcTimer;
 const views={
  '':()=>[`<section class="hero"><p class="tc" aria-hidden="true"><i></i><span id="tc">00:00:00:00</span></p><h1>${esc(S.name)}</h1><p class="role">${esc(S.role)}</p><p class="lead">${esc(S.tagline)}</p><a class="btn" href="#/portfolio">Ver trabalhos</a></section>
