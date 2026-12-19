@@ -1,0 +1,112 @@
+
+{
+  "site": {
+    "name": "Vitória Batalha",
+    "role": "Estratégia de Comunicação e Conteúdo | Copywriter | Audiovisual Mobile",
+    "tagline": "Planejamento, criação e gestão de campanhas 360º.",
+    "about": "Estrategista com foco em planejamento, criação e gestão de campanhas 360º. Especialista em traduzir objetivos do negócio em matrizes de conteúdos, calendários editoriais e produções audiovisuais, garantindo a consistência da marca.\n\nPossuo atuação analítica, com acompanhamento de métricas e oportunidades de comunicação.",
+    "photo": "",
+    "email": "contato@exemplo.com",
+    "whatsapp": "5524999999999",
+    "instagram": "https://instagram.com/seuperfil",
+    "linkedin": "https://linkedin.com/in/seuperfil",
+    "extra": [
+      "Behance | https://behance.net/seuperfil"
+    ]
+  },
+  "experience": [
+    {
+      "period": "2022 – hoje",
+      "title": "Cargo ou projeto (exemplo)",
+      "text": "Descrição temporária da sua experiência."
+    },
+    {
+      "period": "2019 – 2022",
+      "title": "Outro cargo (exemplo)",
+      "text": "Descrição temporária da sua experiência."
+    }
+  ],
+  "education": [
+    {
+      "title": "Formação (exemplo)",
+      "text": "Instituição, ano"
+    }
+  ],
+  "skills": [
+    "Campanhas 360º",
+    "Matrizes de conteúdo",
+    "Calendário editorial",
+    "Copywriting",
+    "Audiovisual mobile",
+    "Análise de métricas"
+  ],
+  "services": [
+    {
+      "title": "Produção audiovisual",
+      "text": "Vídeos institucionais, publicitários e para redes sociais, da ideia à entrega.",
+      "image": ""
+    },
+    {
+      "title": "Estratégia de conteúdo",
+      "text": "Planejamento editorial, calendário e linha criativa alinhados aos seus objetivos.",
+      "image": ""
+    },
+    {
+      "title": "Edição e pós-produção",
+      "text": "Montagem, cor, motion e finalização para qualquer plataforma.",
+      "image": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "filme-institucional",
+      "title": "Filme institucional (exemplo)",
+      "category": "Vídeo",
+      "year": "2025",
+      "cover": "",
+      "featured": true,
+      "description": "Descrição temporária do projeto.",
+      "info": "Cliente: Exemplo\nPapel: Direção e edição",
+      "images": [],
+      "videos": [
+        "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      ]
+    },
+    {
+      "id": "campanha-redes",
+      "title": "Campanha para redes (exemplo)",
+      "category": "Conteúdo",
+      "year": "2025",
+      "cover": "",
+      "featured": true,
+      "description": "Descrição temporária do projeto.",
+      "info": "Cliente: Exemplo",
+      "images": [],
+      "videos": []
+    },
+    {
+      "id": "documentario-curto",
+      "title": "Documentário curto (exemplo)",
+      "category": "Vídeo",
+      "year": "2024",
+      "cover": "",
+      "featured": true,
+      "description": "Descrição temporária do projeto.",
+      "info": "",
+      "images": [],
+      "videos": []
+    },
+    {
+      "id": "planejamento-editorial",
+      "title": "Planejamento editorial (exemplo)",
+      "category": "Estratégia",
+      "year": "2024",
+      "cover": "",
+      "featured": false,
+      "description": "Descrição temporária do projeto.",
+      "info": "",
+      "images": [],
+      "videos": []
+    }
+  ]
+}
