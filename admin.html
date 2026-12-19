@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Painel</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f4f4f2;color:#1a1a1a}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+main{max-width:820px;margin:0 auto;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer}
+button.p,.tabs .on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}button.d{color:#b00020;border-color:#b00020}
+.box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}label small{font-weight:400;color:#666}
+input[type=text],input:not([type]),textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #bbb;border-radius:6px}
+textarea{min-height:90px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.th{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.th div{position:relative}.th img{width:84px;height:60px;object-fit:cover;border-radius:4px;display:block}
+.th b{position:absolute;top:-6px;right:-6px;background:#b00020;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;cursor:pointer;font-size:13px;line-height:20px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 18px;border-radius:8px;display:none}
+</style></head><body>
+<header><strong>Painel do portfólio</strong><span id="hb"></span></header>
+<main id="m"></main><div id="msg"></div>
+<script>
+const $=s=>document.querySelector(s);let D,sha,tab='site',cfg=JSON.parse(localStorage.getItem('cfg')||'{}');
+const msg=t=>{const e=$('#msg');e.textContent=t;e.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>e.style.display='none',3500)};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.repo}/contents/${p}`,{...o,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const get=p=>p.replace(/^\./,'').split('.').reduce((o,k)=>o?.[k],D);
+const set=(p,v)=>{const a=p.replace(/^\./,'').split('.'),l=a.pop();a.reduce((o,k)=>o[k],D)[l]=v};
+// Esquema: [campo, rótulo, tipo, dica]
+const F={
+ site:[['name','Nome'],['role','Área de atuação'],['tagline','Frase de posicionamento','area'],['about','Apresentação (linha em branco separa parágrafos)','area'],['photo','Foto profissional','img'],['email','E-mail'],['whatsapp','WhatsApp','', 'Só números, com país e DDD. Ex.: 5524999999999'],['instagram','Instagram (link completo)'],['linkedin','LinkedIn (link completo)'],['extra','Outros links','lines','Um por linha. Formato: Nome | https://link']],
+ experience:[['period','Período'],['title','Cargo / projeto'],['text','Descrição','area']],
+ education:[['title','Curso / qualificação'],['text','Instituição e ano']],
+ services:[['title','Título'],['text','Descrição','area'],['image','Imagem','img']],
+ projects:[['title','Título'],['category','Categoria','','Projetos com a mesma categoria aparecem juntos nos filtros'],['year','Ano'],['featured','Mostrar na página inicial','check'],['cover','Imagem de capa','img'],['description','Descrição','area'],['info','Informações adicionais','area'],['images','Galeria de imagens','imgs'],['videos','Vídeos','lines','Um link do YouTube ou Vimeo por linha']]
+};
+const T={site:'Perfil',projects:'Projetos',services:'Serviços',sobre:'Sobre'};
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'projeto';
+function field(p,[k,l,t,h]){const q=p+'.'+k,v=get(q),a=`data-p="${q}" data-t="${t||'text'}"`,hint=h?` <small>${esc(h)}</small>`:'';
+ if(t==='check')return `<label><input type="checkbox" ${a} ${v?'checked':''}> ${l}</label>`;
+ let i;
+ if(t==='area')i=`<textarea ${a}>${esc(v)}</textarea>`;
+ else if(t==='lines')i=`<textarea ${a}>${esc((v||[]).join('\n'))}</textarea>`;
+ else if(t==='img')i=`${v?`<div class="th"><div><img src="${esc(v)}" alt=""><b data-x="${q}">×</b></div></div>`:''}<div class="row"><input type="file" accept="image/*" data-up="${q}"></div>`;
+ else if(t==='imgs')i=`<div class="th">${(v||[]).map((s,n)=>`<div><img src="${esc(s)}" alt=""><b data-xi="${q}:${n}">×</b></div>`).join('')}</div><div class="row"><input type="file" accept="image/*" multiple data-upm="${q}"></div>`;
+ else i=`<input ${a} value="${esc(v)}">`;
+ return `<label>${l}${hint}</label>${i}`}
+function list(key){const L=D[key];return L.map((it,n)=>`<div class="box"><strong>${esc(it.title||it.period||'Item '+(n+1))}</strong>${F[key].map(f=>field(key+'.'+n,f)).join('')}<div class="row"><button data-mv="${key}:${n}:-1">Subir</button><button data-mv="${key}:${n}:1">Descer</button><button class="d" data-rm="${key}:${n}">Excluir</button></div></div>`).join('')+`<button class="p" data-add="${key}">Adicionar item</button>`}
+function render(){
+ if(!cfg.token){$('#hb').innerHTML='';$('#m').innerHTML=`<div class="box"><h2>Entrar</h2><p>Informe os dados uma vez. Eles ficam salvos só neste navegador.</p><label>Repositório <small>usuario/nome-do-repositorio</small></label><input id="r" value="${esc(cfg.repo)}"><label>Token de acesso do GitHub <small>é a sua senha, veja o README</small></label><input id="t" type="password"><div class="row"><button class="p" id="go">Entrar</button></div></div>`;return}
+ $('#hb').innerHTML='<button id="out">Sair</button> <button class="p" id="save">Publicar alterações</button>';
+ const tabs=`<div class="tabs">${Object.entries(T).map(([k,v])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${v}</button>`).join('')}</div>`;
+ let b;
+ if(tab==='site')b=`<div class="box">${F.site.map(f=>field('site',f)).join('')}</div>`;
+ else if(tab==='sobre')b=`<h3>Habilidades</h3><div class="box">${field('',['skills','Habilidades','lines','Uma por linha'])}</div><h3>Trajetória</h3>${list('experience')}<h3>Formação</h3>${list('education')}`;
+ else b=list(tab);
+ $('#m').innerHTML=tabs+b}
+async function load(){const r=await api('content/data.json');if(!r.ok){msg('Não foi possível entrar. Confira repositório e token.');cfg.token='';localStorage.setItem('cfg',JSON.stringify(cfg));render();return}
+ const j=await r.json();sha=j.sha;D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));render()}
+function resize(f){return new Promise(res=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/webp',.85)};i.src=URL.createObjectURL(f)})}
+async function upload(f){msg('Enviando imagem…');const b=await resize(f),d=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(b)});
+ const path='images/'+Date.now()+'-'+slug(f.name.replace(/\.\w+$/,''))+'.webp';
+ const r=await api(path,{method:'PUT',body:JSON.stringify({message:'Adiciona imagem',content:d})});if(!r.ok)throw new Error('Falha no envio da imagem');return path}
+document.addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(!p)return;const k=t.dataset.t;
+ set(p.startsWith('.')?p.slice(1):p,k==='check'?t.checked:k==='lines'?t.value.split('\n').map(x=>x.trim()).filter(Boolean):t.value)});
+document.addEventListener('change',async e=>{const t=e.target;
+ try{if(t.dataset.up&&t.files[0]){set(t.dataset.up,await upload(t.files[0]));render()}
+ if(t.dataset.upm){const a=get(t.dataset.upm)||[];for(const f of t.files)a.push(await upload(f));set(t.dataset.upm,a);render()}}catch(x){msg(x.message)}});
+document.addEventListener('click',async e=>{const t=e.target,d=t.dataset;
+ if(t.id==='go'){cfg={repo:$('#r').value.trim(),token:$('#t').value.trim()};localStorage.setItem('cfg',JSON.stringify(cfg));load()}
+ if(t.id==='out'){localStorage.removeItem('cfg');cfg={};render()}
+ if(d.tab){tab=d.tab;render()}
+ if(d.x){set(d.x,'');render()}
+ if(d.xi){const[q,n]=d.xi.split(':');get(q).splice(+n,1);render()}
+ if(d.add){const N={experience:{period:'',title:'',text:''},education:{title:'',text:''},services:{title:'Novo serviço',text:'',image:''},projects:{id:'',title:'Novo projeto',category:'',year:String(new Date().getFullYear()),cover:'',featured:false,description:'',info:'',images:[],videos:[]}};D[d.add].push(N[d.add]);render()}
+ if(d.rm&&confirm('Excluir este item?')){const[k,n]=d.rm.split(':');D[k].splice(+n,1);render()}
+ if(d.mv){const[k,n,s]=d.mv.split(':'),a=D[k],i=+n,j=i+ +s;if(a[j]){[a[i],a[j]]=[a[j],a[i]];render()}}
+ if(t.id==='save'){D.projects.forEach(p=>{if(!p.id)p.id=slug(p.title)+'-'+Date.now().toString(36)});
+  const r=await api('content/data.json',{method:'PUT',body:JSON.stringify({message:'Atualiza conteúdo',content:b64(JSON.stringify(D,null,2)),sha})});
+  if(r.ok){sha=(await r.json()).content.sha;msg('Publicado! O site atualiza em cerca de 1 minuto.')}else msg('Erro ao publicar. Recarregue a página e tente de novo.')}
+});
+cfg.token?load():render();
+</script></body></html>
