@@ -2,7 +2,7 @@
   "site": {
     "name": "Vitória Batalha",
     "role": "Estratégia de Comunicação e Conteúdo | Copywriter | Audiovisual Mobile",
-    "tagline": "Planejamento, criação e gestão de campanhas 360º.",
+    "tagline": "A forma como a sua marca se comunica influencia a maneira como ela é percebida. \n\nConteúdo com estratégia, criatividade e autenticidade para valorizar marcas e fortalecer posicionamentos. ",
     "about": "Estrategista com foco em planejamento, criação e gestão de campanhas 360º. Especialista em traduzir objetivos do negócio em matrizes de conteúdos, calendários editoriais e produções audiovisuais, garantindo a consistência da marca.\n\nPossuo atuação analítica, com acompanhamento de métricas e oportunidades de comunicação.",
     "photo": "",
     "email": "vitoria.batalha01@gmail.com",
@@ -41,18 +41,28 @@
   ],
   "services": [
     {
-      "title": "Produção audiovisual",
-      "text": "Vídeos institucionais, publicitários e para redes sociais, da ideia à entrega.",
+      "title": "Produção de Conteúdo ",
+      "text": "Produção de vídeos estratégicos para marcas, empresas e profissionais que desejam fortalecer seu posicionamento, conectar-se com o público e gerar valor.",
       "image": ""
     },
     {
-      "title": "Estratégia de conteúdo",
-      "text": "Planejamento editorial, calendário e linha criativa alinhados aos seus objetivos.",
+      "title": "Estratégia de Conteúdo & Calendário Editorial ",
+      "text": "Transformo os objetivos do seu negócio em matriz de conteúdos e calendário editorial de forma criativa. Cada publicação ganha um motivo, e a marca mantém a consistência.\n\nPlanejamento editorial, calendário e linha criativa alinhados aos seus objetivos.",
       "image": ""
     },
     {
-      "title": "Edição e pós-produção",
-      "text": "Montagem, cor, motion e finalização para qualquer plataforma.",
+      "title": "Cobertura Real Time & Eventos",
+      "text": "Captação, edição e publicação de conteúdos durante eventos, lançamentos e ativações, eternizando momentos especiais e levando experiência diretamente para as redes sociais. ",
+      "image": ""
+    },
+    {
+      "title": "Copywriter & SEO",
+      "text": "Textos que convencem e que o Google encontra. Copy para site, blog, redes e campanhas, com SEO integrado desde o primeiro rascunho.",
+      "image": ""
+    },
+    {
+      "title": "Campanhas 360º",
+      "text": "Planejamento, criação e gestão de campanhas em todos os pontos de contato, com acompanhamento de métricas para ajustar o que for preciso.",
       "image": ""
     }
   ],
