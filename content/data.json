@@ -13,30 +13,19 @@
       "Behance | https://behance.net/seuperfil"
     ]
   },
-  "experience": [
-    {
-      "period": "2022 – hoje",
-      "title": "Cargo ou projeto (exemplo)",
-      "text": "Descrição temporária da sua experiência."
-    },
-    {
-      "period": "2019 – 2022",
-      "title": "Outro cargo (exemplo)",
-      "text": "Descrição temporária da sua experiência."
-    }
-  ],
+  "experience": [],
   "education": [
     {
-      "title": "Formação (exemplo)",
-      "text": "Instituição, ano"
+      "title": "Graduação em Publicidade e Propaganda",
+      "text": "Graduação em Publicidade e Propaganda pela Universidade Estácio de Sá, possuo uma base técnica sólida ampliada por certificações em Marketing Digital, Copywriting, Marketing de Influência e Branding."
     }
   ],
   "skills": [
+    "Conteúdo Audiovisual Mobile",
     "Campanhas 360º",
-    "Matrizes de conteúdo",
+    "Estratégia de Conteúdo",
     "Calendário editorial",
     "Copywriting",
-    "Audiovisual mobile",
     "Análise de métricas"
   ],
   "services": [
